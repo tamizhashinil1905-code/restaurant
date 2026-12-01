@@ -1,22 +1,4 @@
-# The Saffron Table — Restaurant Management System
 
-A PHP 8 and MySQL application for restaurant service, kitchen, billing, inventory, and reports. It runs on XAMPP.
-
-## Requirements
-
-- XAMPP with Apache, MySQL/MariaDB, and PHP 8.1 or newer
-- Browser with internet access for Bootstrap and Chart.js CDN files
-
-## Install on XAMPP
-
-1. Copy the `restaurant-management` folder into `htdocs` (this copy already lives at `htdocs/newproject/restaurant-management`).
-2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
-3. Open phpMyAdmin at `http://localhost/phpmyadmin`.
-4. Import `database/restaurant_management.sql`. This creates the `restaurant_management` database, tables, roles, and starter logins.
-5. If MySQL is not using user `root` with an empty password, edit `config/database.php`.
-6. Open `http://localhost/newproject/restaurant-management/`.
-
-Uploaded dish photos are stored in `assets/uploads/`. PHP execution in that folder is disabled.
 
 ## Test logins
 
@@ -49,12 +31,3 @@ Change these passwords after the first sign-in. The login screen shows the same 
 11. **Reports:** switch daily, weekly, and monthly sales, then export CSV. Repeat for orders, popular items, payments, and inventory.
 12. **Users:** create a staff account, sign in with it, and confirm the admin pages are refused.
 13. **Change password** from the user menu, then sign in with the new password.
-
-## Security notes here.
-
-- Passwords are stored with `password_hash()` and checked with `password_verify()`.
-- Database access uses PDO prepared statements.
-- Forms use CSRF tokens. Output is escaped.
-- Sessions use HttpOnly cookies, regenerate on login, and expire after two idle hours.
-- Five failed logins pause further attempts for five minutes.
-- Dish uploads are limited to JPEG, PNG, WEBP, and GIF files of 2 MB, checked by MIME type.
